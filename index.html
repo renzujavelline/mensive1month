@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Asael ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050406;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 35px 15px;
+    background:
+        radial-gradient(ellipse at 50% 70%,
+        #24101d 0%, #0c070d 40%, #050406 75%);
+}
+
+.heading {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeIn 2s ease 5.7s forwards;
+}
+
+.heading h1 {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(40px, 9vw, 65px);
+    font-weight: 400;
+    color: #ffb4d9;
+    text-shadow: 0 0 12px #ff5ca7,
+                 0 0 25px #ff5ca7;
+}
+
+.heading p {
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #d8a6bd;
+    margin-top: -2px;
+}
+
+.garden {
+    position: relative;
+    width: min(100%, 430px);
+    height: min(66vh, 570px);
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2;
+}
+
+/* TULIP */
+
+.tulip {
+    position: absolute;
+    bottom: 0;
+    width: 90px;
+    height: var(--height);
+    left: var(--left);
+    transform-origin: bottom center;
+    animation: sway 5s ease-in-out infinite;
+    animation-delay: calc(var(--delay) + 5s);
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 0;
+    background: linear-gradient(to top, #204b30, #68b87c);
+    border-radius: 5px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px #4d9b60;
+    animation: grow 2.4s cubic-bezier(.3,.8,.2,1) forwards;
+    animation-delay: var(--delay);
+}
+
+.leaf {
+    position: absolute;
+    width: 28px;
+    height: 55px;
+    background: linear-gradient(140deg, #8cda9b, #27663c 70%);
+    border-radius: 0 100% 0 100%;
+    bottom: 25%;
+    left: 50%;
+    opacity: 0;
+    transform: rotate(-35deg) scale(.1);
+    transform-origin: bottom;
+    animation: leafOpen 1.5s ease forwards;
+    animation-delay: calc(var(--delay) + 1.8s);
+    filter: drop-shadow(0 0 5px #438b53);
+}
+
+.leaf.two {
+    bottom: 42%;
+    left: 35%;
+    transform: rotate(45deg) scale(.1);
+    border-radius: 100% 0 100% 0;
+    animation-name: leafRight;
+}
+
+/* PINK FLOWER */
+
+.flower {
+    position: absolute;
+    width: 74px;
+    height: 94px;
+    bottom: 75%;
+    left: 50%;
+    transform: translateX(-50%) scale(.05);
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 2.2s cubic-bezier(.2,.8,.3,1.1) forwards;
+    animation-delay: calc(var(--delay) + 2.9s);
+    filter: drop-shadow(0 0 10px #ff69b4)
+            drop-shadow(0 0 18px #ff3c9f);
+}
+
+.petal {
+    position: absolute;
+    bottom: 5px;
+    width: 35px;
+    height: 69px;
+    background: linear-gradient(
+        160deg,
+        #ffe4f3 0%,
+        #ff9dcd 28%,
+        #f54b9c 75%,
+        #a82764 100%
+    );
+    border-radius: 70% 70% 35% 35%;
+    box-shadow: inset 0 0 8px #ffd5ed;
+}
+
+.petal.middle {
+    left: 50%;
+    transform: translateX(-50%);
+    height: 82px;
+    z-index: 3;
+}
+
+.petal.left {
+    left: 7px;
+    transform: rotate(-22deg);
+    z-index: 2;
+}
+
+.petal.right {
+    right: 7px;
+    transform: rotate(22deg);
+    z-index: 2;
+}
+
+.petal.back {
+    left: 50%;
+    height: 59px;
+    background: linear-gradient(#ffb7db, #d43b87);
+    z-index: 1;
+}
+
+/* GROUND */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #ff8fc5;
+    opacity: .4;
+    box-shadow: 0 0 20px 5px #ff4da6;
+}
+
+/* FALLING PETALS */
+
+.falling {
+    position: absolute;
+    top: -30px;
+    width: 10px;
+    height: 18px;
+    border-radius: 80% 0 80% 0;
+    background: linear-gradient(140deg, #ffc5e6, #ff5ca9);
+    box-shadow: 0 0 10px #ff65b6;
+    opacity: .7;
+    animation: falling linear infinite;
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* LIGHT PARTICLES */
+
+.light {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffbce0;
+    box-shadow: 0 0 8px 2px #ff80b9;
+    animation: float 5s ease-in-out infinite;
+    opacity: .4;
+    pointer-events: none;
+}
+
+/* MUSIC */
+
+.music {
+    z-index: 5;
+    margin-top: 20px;
+    text-align: center;
+    width: min(90%, 320px);
+    padding: 17px;
+    border: 1px solid rgba(255,128,185,.5);
+    border-radius: 24px;
+    background: rgba(25,10,20,.8);
+    box-shadow: 0 0 15px rgba(255,80,170,.2);
+    opacity: 0;
+    animation: fadeIn 2s ease 6.5s forwards;
+}
+
+.music p {
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #dca9c5;
+    margin-bottom: 12px;
+}
+
+.music h2 {
+    font-family: 'Parisienne', cursive;
+    font-size: 29px;
+    font-weight: normal;
+    color: #ffb4d9;
+}
+
+.music audio {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-top: 12px;
+    accent-color: #ff80b9;
+}
+
+#songName {
+    font-size: 13px;
+    color: #bc8da7;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* ANIMATION */
+
+@keyframes grow {
+    to { height: var(--height); }
+}
+
+@keyframes leafOpen {
+    to {
+        opacity: 1;
+        transform: rotate(-35deg) scale(1);
+    }
+}
+
+@keyframes leafRight {
+    to {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+@keyframes bloom {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(.05);
+    }
+    65% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.13);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+@keyframes sway {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 3deg; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+    50% {
+        transform: translateY(-25px);
+        opacity: .8;
+    }
+}
+
+@keyframes falling {
+    0% {
+        transform: translate3d(0,-30px,0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(var(--drift),110vh,0) rotate(500deg);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .page {
+        padding: 20px 8px;
+    }
+
+    .garden {
+        height: 58vh;
+        min-height: 330px;
+    }
+
+    .tulip {
+        scale: .78;
+        transform-origin: bottom center;
+    }
+
+    .heading h1 {
+        font-size: 44px;
+    }
+
+    .heading p {
+        font-size: 14px;
+    }
+
+    .music {
+        margin-top: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stem, .leaf, .flower, .heading, .music, .light, .falling {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="heading">
+        <h1>Happy Mensive</h1>
+        <p>1 Month · Asael ♡</p>
+    </div>
+
+    <div class="garden" id="garden">
+        <div class="ground"></div>
+    </div>
+
+    <div class="music">
+        <h2>Our Little Song ♡</h2>
+        <p>a song that reminds me of you</p>
+
+        <audio controls loop preload="metadata">
+            <source src="music/lagu-kita.mp3" type="audio/mpeg">
+            Browser kamu tidak mendukung audio.
+        </audio>
+
+        <div id="songName">
+            ♡ a song just for you, asael ♡
+        </div>
+    </div>
+
+</div>
+
+<script>
+const garden = document.getElementById("garden");
+
+const flowers = [
+    { left: "4%", height: "42%", delay: "1.2s" },
+    { left: "20%", height: "57%", delay: "0.6s" },
+    { left: "38%", height: "72%", delay: "0s" },
+    { left: "58%", height: "60%", delay: "0.8s" },
+    { left: "78%", height: "45%", delay: "1.5s" }
+];
+
+// Create 5 tulips
+flowers.forEach((data) => {
+    const tulip = document.createElement("div");
+    tulip.className = "tulip";
+
+    tulip.style.setProperty("--left", data.left);
+    tulip.style.setProperty("--height", data.height);
+    tulip.style.setProperty("--delay", data.delay);
+
+    tulip.innerHTML = `
+        <div class="stem"></div>
+        <div class="leaf"></div>
+        <div class="leaf two"></div>
+
+        <div class="flower">
+            <div class="petal back"
+                 style="transform:translateX(-50%) rotate(-12deg)">
+            </div>
+
+            <div class="petal back"
+                 style="transform:translateX(-50%) rotate(12deg)">
+            </div>
+
+            <div class="petal left"></div>
+            <div class="petal right"></div>
+            <div class="petal middle"></div>
+        </div>
+    `;
+
+    garden.appendChild(tulip);
+});
+
+// Floating petals
+for (let i = 0; i < 18; i++) {
+    const petal = document.createElement("div");
+    petal.className = "falling";
+
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.animationDuration = (10 + Math.random() * 12) + "s";
+    petal.style.animationDelay = (-Math.random() * 20) + "s";
+
+    petal.style.setProperty(
+        "--drift",
+        (Math.random() * 140 - 70) + "px"
+    );
+
+    garden.appendChild(petal);
+}
+
+// Glowing particles
+for (let i = 0; i < 25; i++) {
+    const light = document.createElement("div");
+    light.className = "light";
+
+    light.style.left = Math.random() * 100 + "%";
+    light.style.top = Math.random() * 95 + "%";
+    light.style.animationDelay = Math.random() * 5 + "s";
+
+    garden.appendChild(light);
+}
+</script>
+
+</body>
+</html>
